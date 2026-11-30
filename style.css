@@ -291,3 +291,55 @@ body {
     transform: scale(1.3);
   }
 }
+
+/* ---------- Night sky (dark blue background with stars, added by script.js) ---------- */
+
+.night .stage {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.night .star {
+  fill: var(--white);
+}
+
+.night .star.twinkle {
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+.night .phase-date,
+.night .phase-title {
+  stroke: var(--navy);
+}
+
+.night .phase-title {
+  fill: var(--white);
+}
+
+.night .phase .dot {
+  fill: var(--navy);
+}
+
+.night .today-badge {
+  background: var(--mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night .star.twinkle {
+    animation: none;
+  }
+}
+
+.night .oval {
+  opacity: 0.8;
+}
+
+/* A soft white glow keeps the dark blue rocket visible against the night sky */
+.night #rocket {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.75));
+}
