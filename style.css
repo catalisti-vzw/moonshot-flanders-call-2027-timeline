@@ -83,8 +83,8 @@ body {
   display: inline-flex;
   flex-direction: column;
   margin: 16px 22px 28px;
-  padding: 10px 16px 11px;
-  border-radius: 12px;
+  padding: 10px 18px 11px;
+  border-radius: 0 18px 0 18px; /* house style: rounded top-right and bottom-left corners only */
   background: rgba(184, 221, 209, 0.55); /* same as the two ovals: --mint at 55% */
   line-height: 1.2;
 }
