@@ -131,11 +131,11 @@ body {
 /* The two ovals slowly move towards and away from each other,
    so they overlap more, then less */
 .oval-a {
-  animation: drift-a 30s ease-in-out infinite alternate;
+  animation: drift-a 18s ease-in-out infinite alternate;
 }
 
 .oval-b {
-  animation: drift-b 30s ease-in-out infinite alternate;
+  animation: drift-b 18s ease-in-out infinite alternate;
 }
 
 @keyframes drift-a {
@@ -152,7 +152,7 @@ body {
 .moon-spin {
   transform-box: fill-box;   /* the moon's own centre, in both layouts */
   transform-origin: center;
-  animation: spin 240s linear infinite;
+  animation: spin 120s linear infinite;
 }
 
 @keyframes spin {
@@ -206,6 +206,18 @@ body {
 }
 
 /* ---------- Phases ---------- */
+
+/* Hovering or focusing a stage fades the other stages, so the chosen one stands out */
+.phase {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.phases-g:hover .phase:not(:hover),
+.phases-g:focus-within .phase:not(:focus) {
+  opacity: 0.3;
+}
 
 .phase .dot {
   fill: var(--white);
@@ -321,7 +333,19 @@ body {
   fill: var(--white);
 }
 
-.night .phase .dot {
+.night /* Hovering or focusing a stage fades the other stages, so the chosen one stands out */
+.phase {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.phases-g:hover .phase:not(:hover),
+.phases-g:focus-within .phase:not(:focus) {
+  opacity: 0.3;
+}
+
+.phase .dot {
   fill: var(--navy);
 }
 
