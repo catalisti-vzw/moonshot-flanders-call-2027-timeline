@@ -419,28 +419,7 @@
     return true;
   }
 
-  // Night sky: dark blue background with stars; only a few of them twinkle, slowly
-  function addStars() {
-    document.documentElement.classList.add('night');
-    var g = el('g', { id: 'stars', 'aria-hidden': 'true' });
-    var seed = 7;
-    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var i = 0; i < 90; i++) {
-      var star = el('circle', {
-        class: 'star' + (i % 15 === 0 ? ' twinkle' : ''),
-        cx: (rnd() * 1200).toFixed(1),
-        cy: (-500 + rnd() * 1100).toFixed(1),
-        r: (0.8 + rnd() * rnd() * 2.4).toFixed(2),
-        opacity: (0.4 + rnd() * 0.6).toFixed(2)
-      });
-      if (i % 15 === 0) star.style.animationDelay = (rnd() * 5).toFixed(2) + 's';
-      g.appendChild(star);
-    }
-    scene.insertBefore(g, scene.querySelector('#earth'));
-  }
-
   function init() {
-    addStars();
     layout();
     placeRocketAtLength(0);
     update(true);

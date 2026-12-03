@@ -55,10 +55,10 @@ body {
 
 .stage {
   position: relative;
-  border: 1px solid var(--mint-light);
+  border: 1px solid var(--blue-light);
   border-radius: 16px;
   overflow: hidden;
-  background: var(--white);
+  background: var(--blue-light); /* light blue #EAF2FA */
 }
 
 .stage svg [hidden] {
@@ -256,7 +256,7 @@ body {
   text-anchor: middle;
   dominant-baseline: middle;
   paint-order: stroke;
-  stroke: var(--white);
+  stroke: var(--blue-light); /* outline in the background colour keeps text readable over the path */
   stroke-width: 6;
   stroke-linejoin: round;
 }
@@ -302,68 +302,4 @@ body {
     opacity: 0.5;
     transform: scale(1.3);
   }
-}
-
-/* ---------- Night sky (dark blue background with stars, added by script.js) ---------- */
-
-.night .stage {
-  background: var(--navy);
-  border-color: var(--navy);
-}
-
-.night .star {
-  fill: var(--white);
-}
-
-.night .star.twinkle {
-  animation: twinkle 5s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: 0.45; }
-  to { opacity: 1; }
-}
-
-.night .phase-date,
-.night .phase-title {
-  stroke: var(--navy);
-}
-
-.night .phase-title {
-  fill: var(--white);
-}
-
-.night /* Hovering or focusing a stage fades the other stages, so the chosen one stands out */
-.phase {
-  cursor: pointer;
-  outline: none;
-  transition: opacity 0.2s ease;
-}
-
-.phases-g:hover .phase:not(:hover),
-.phases-g:focus-within .phase:not(:focus) {
-  opacity: 0.3;
-}
-
-.phase .dot {
-  fill: var(--navy);
-}
-
-.night .today-badge {
-  background: var(--mint);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .night .star.twinkle {
-    animation: none;
-  }
-}
-
-.night .oval {
-  opacity: 0.8;
-}
-
-/* A soft white glow keeps the dark blue rocket visible against the night sky */
-.night #rocket {
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.75));
 }
